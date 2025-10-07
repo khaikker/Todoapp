@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To Do - Vanilla JS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h1 class="brand" data-i18n="appTitle">To Do</h1>
+      <div id="lists" class="lists"></div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="header">
+        <div>
+          <h2 id="current-list-name" data-i18n="myDay">Ngày của Tôi</h2>
+          <p id="current-date" class="sub"></p>
+        </div>
+        <div class="controls">
+          <button id="toggle-view" class="btn" data-i18n="grid">Lưới</button>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input id="search" data-i18n-placeholder="search" placeholder="Tìm kiếm" />
+          </div>
+
+          <button id="toggle-dark" class="btn">🌙</button>
+        </div>
+      </header>
+
+      <!-- Task list -->
+      <section id="tasks-container" class="tasks-container">
+        <p id="no-tasks" class="empty" data-i18n="noTasks">Chưa có tác vụ nào</p>
+        <ul id="tasks" class="tasks"></ul>
+      </section>
+
+      <!-- Add new task -->
+      <footer id="add-task-area" class="add-task-area">
+        <div class="row">
+          <input id="new-task" data-i18n-placeholder="addTask" placeholder="Thêm tác vụ" />
+          <button id="add-btn" class="add-btn">➕ <span data-i18n="add">Thêm</span></button>
+        </div>
+        <div class="meta-row">
+          <label><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line></svg><input id="due-date" type="date" /></label>
+          <label><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><input id="reminder" type="time" /></label>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal hidden">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 data-i18n="editTask">Chỉnh sửa tác vụ</h3>
+          <button id="close-edit" class="icon-btn">✖</button>
+        </div>
+        <div class="modal-body">
+          <input id="edit-text" />
+          <input id="edit-due" type="date" />
+          <input id="edit-reminder" type="time" />
+        </div>
+        <div class="modal-actions">
+          <button id="cancel-edit" class="btn" data-i18n="cancel">Hủy</button>
+          <button id="save-edit" class="btn primary" data-i18n="save">Lưu</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="translations.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const userLang = navigator.language || navigator.userLanguage;
+      const appLang = userLang.startsWith('en') ? 'en' : 'vi'; // Default to English
+
+      // Load translations based on detected language
+      if (typeof loadTranslations === 'function') {
+        loadTranslations(appLang);
+      }
+    });
+  </script>
+</body>
+</html>
